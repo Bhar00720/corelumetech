@@ -1,5 +1,85 @@
 [
   {
+    "id": "tws-bluetooth-speaker-stereo-pairing-dsp-tuning-2026",
+    "title": "TWS Stereo Pairing & Acoustic Tuning for Custom Dual Bluetooth Speakers",
+    "slug": "tws-bluetooth-speaker-stereo-pairing-dsp-tuning",
+    "excerpt": "Learn how True Wireless Stereo (TWS) pairing works in DIY Bluetooth speakers, plus active high-pass filtering and Room EQ Wizard (REW) acoustic tuning.",
+    "category": "TWS & DSP Audio",
+    "tags": [
+      "tws bluetooth speaker",
+      "dsp audio tuning",
+      "diy audio",
+      "tpa3110 amplifier",
+      "custom speaker build"
+    ],
+    "author": "Corelume Tech Editorial Team",
+    "thumbnail": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=80",
+    "status": "published",
+    "generatedAt": "2026-11-29T20:36:00.000Z",
+    "publishedAt": "2026-11-29",
+    "fileUrl": "articles/tws-bluetooth-speaker-stereo-pairing-dsp-tuning.html"
+  },
+  {
+    "id": "18650-lithium-ion-battery-pack-bluetooth-speaker-2026",
+    "title": "How to Wire a 12V 3S 18650 Battery Pack with BMS for Portable Speakers",
+    "slug": "18650-lithium-ion-battery-pack-bluetooth-speaker",
+    "excerpt": "Build or integrate a safe 12V 3S 18650 lithium-ion battery pack with BMS for DIY Bluetooth speakers. Cell matching, fuse sizing, charging, and runtime math.",
+    "category": "Li-Ion Power",
+    "tags": [
+      "18650 battery pack",
+      "12v lithium-ion pack",
+      "bms wiring",
+      "diy bluetooth speaker",
+      "portable audio"
+    ],
+    "author": "Corelume Tech Editorial Team",
+    "thumbnail": "https://images.unsplash.com/photo-1609619385002-f40f1df9b7eb?auto=format&fit=crop&w=1200&q=80",
+    "status": "published",
+    "generatedAt": "2026-11-29T20:36:00.000Z",
+    "publishedAt": "2026-11-29",
+    "fileUrl": "articles/18650-lithium-ion-battery-pack-bluetooth-speaker.html"
+  },
+  {
+    "id": "3d-printed-speaker-enclosure-port-tuning-guide-2026",
+    "title": "3D Printed & CNC Speaker Enclosure Design: Volume, Port Tuning & Sealing",
+    "slug": "3d-printed-speaker-enclosure-port-tuning-guide",
+    "excerpt": "Design studio-grade 3D printed and CNC birch-plywood enclosures for DIY Bluetooth speakers. Internal volume math, bass-reflex port tuning, and airtight sealing.",
+    "category": "Enclosure CAD",
+    "tags": [
+      "3d printed speaker enclosure",
+      "cnc speaker box",
+      "bass reflex port tuning",
+      "diy bluetooth speaker",
+      "diy audio"
+    ],
+    "author": "Corelume Tech Editorial Team",
+    "thumbnail": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
+    "status": "published",
+    "generatedAt": "2026-11-29T20:36:00.000Z",
+    "publishedAt": "2026-11-29",
+    "fileUrl": "articles/3d-printed-speaker-enclosure-port-tuning-guide.html"
+  },
+  {
+    "id": "class-d-amplifier-power-supply-wiring-guide-2026",
+    "title": "Class-D Amplifier Power Supply & Ground-Loop Isolation Guide (TPA3110 / TPA3116)",
+    "slug": "class-d-amplifier-power-supply-wiring-guide",
+    "excerpt": "Eliminate power-supply whine, hiss, and voltage sag in DIY Class-D speakers. Complete TPA3110 power bus, LM2596 buck filtering, and star-ground wiring guide.",
+    "category": "Class-D Circuits",
+    "tags": [
+      "class-d amplifier",
+      "tpa3110 amplifier",
+      "lm2596 voltage regulator",
+      "ground loop isolation",
+      "diy audio"
+    ],
+    "author": "Corelume Tech Editorial Team",
+    "thumbnail": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+    "status": "published",
+    "generatedAt": "2026-11-29T20:36:00.000Z",
+    "publishedAt": "2026-11-29",
+    "fileUrl": "articles/class-d-amplifier-power-supply-wiring-guide.html"
+  },
+  {
     "id": "diy-bluetooth-speaker-2026",
     "title": "How to Build a Custom 30W Bluetooth Speaker (TPA3110 + 12V Li-Ion Guide)",
     "slug": "diy-bluetooth-speaker",
