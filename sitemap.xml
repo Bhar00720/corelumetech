@@ -18,7 +18,7 @@
 
   <url>
     <loc>https://www.corelumetech.in/blog.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -357,6 +357,34 @@
   <url>
     <loc>https://www.corelumetech.in/articles/diy-bluetooth-speaker.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.corelumetech.in/articles/class-d-amplifier-power-supply-wiring-guide.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.corelumetech.in/articles/3d-printed-speaker-enclosure-port-tuning-guide.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.corelumetech.in/articles/18650-lithium-ion-battery-pack-bluetooth-speaker.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.corelumetech.in/articles/tws-bluetooth-speaker-stereo-pairing-dsp-tuning.html</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

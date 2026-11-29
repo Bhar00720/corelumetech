@@ -29,6 +29,13 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+# Pinterest Crawler
+User-agent: Pinterestbot
+Allow: /
+
+User-agent: Pinterest
+Allow: /
+
 # Feeds & Maps
 Sitemap: https://www.corelumetech.in/sitemap.xml
 # LLMs.txt

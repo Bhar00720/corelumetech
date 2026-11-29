@@ -5,9 +5,41 @@
     <link>https://www.corelumetech.in/</link>
     <description>Original HTML5 browser games, game development deep dives, SEO tools comparisons, and productivity apps from Corelume Tech.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 28 Nov 2026 12:39:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 20:36:00 GMT</lastBuildDate>
     <atom:link href="https://www.corelumetech.in/feed.xml" rel="self" type="application/rss+xml"/>
     
+    <item>
+      <title>TWS Stereo Pairing &amp; Acoustic Tuning for Custom Dual Bluetooth Speakers</title>
+      <link>https://www.corelumetech.in/articles/tws-bluetooth-speaker-stereo-pairing-dsp-tuning.html</link>
+      <guid>https://www.corelumetech.in/articles/tws-bluetooth-speaker-stereo-pairing-dsp-tuning.html</guid>
+      <pubDate>Sun, 29 Nov 2026 20:36:00 GMT</pubDate>
+      <description>Learn how True Wireless Stereo (TWS) pairing works in DIY Bluetooth speakers, plus active high-pass filtering and Room EQ Wizard (REW) acoustic tuning.</description>
+    </item>
+
+    <item>
+      <title>How to Wire a 12V 3S 18650 Battery Pack with BMS for Portable Speakers</title>
+      <link>https://www.corelumetech.in/articles/18650-lithium-ion-battery-pack-bluetooth-speaker.html</link>
+      <guid>https://www.corelumetech.in/articles/18650-lithium-ion-battery-pack-bluetooth-speaker.html</guid>
+      <pubDate>Sun, 29 Nov 2026 20:35:00 GMT</pubDate>
+      <description>Build or integrate a safe 12V 3S 18650 lithium-ion battery pack with BMS for DIY Bluetooth speakers. Cell matching, fuse sizing, charging, and runtime math.</description>
+    </item>
+
+    <item>
+      <title>3D Printed &amp; CNC Speaker Enclosure Design: Volume, Port Tuning &amp; Sealing</title>
+      <link>https://www.corelumetech.in/articles/3d-printed-speaker-enclosure-port-tuning-guide.html</link>
+      <guid>https://www.corelumetech.in/articles/3d-printed-speaker-enclosure-port-tuning-guide.html</guid>
+      <pubDate>Sun, 29 Nov 2026 20:34:00 GMT</pubDate>
+      <description>Design studio-grade 3D printed and CNC birch-plywood enclosures for DIY Bluetooth speakers. Internal volume math, bass-reflex port tuning, and airtight sealing.</description>
+    </item>
+
+    <item>
+      <title>Class-D Amplifier Power Supply &amp; Ground-Loop Isolation Guide (TPA3110 / TPA3116)</title>
+      <link>https://www.corelumetech.in/articles/class-d-amplifier-power-supply-wiring-guide.html</link>
+      <guid>https://www.corelumetech.in/articles/class-d-amplifier-power-supply-wiring-guide.html</guid>
+      <pubDate>Sun, 29 Nov 2026 20:33:00 GMT</pubDate>
+      <description>Eliminate power-supply whine, hiss, and voltage sag in DIY Class-D speakers. Complete TPA3110 power bus, LM2596 buck filtering, and star-ground wiring guide.</description>
+    </item>
+
     <item>
       <title>How to Build a Custom 30W Bluetooth Speaker (TPA3110 + 12V Li-Ion Guide)</title>
       <link>https://www.corelumetech.in/articles/diy-bluetooth-speaker.html</link>
