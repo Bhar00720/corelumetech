@@ -216,6 +216,19 @@
             line-height: 1.55;
             color: #93c5fd;
         }
+        .mermaid-wrap {
+            background: #0b0f19;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            overflow-x: auto;
+            margin: 26px 0;
+            text-align: center;
+        }
+        .spec-table-wrap { overflow-x: auto; margin: 26px 0; border-radius: 12px; border: 1px solid var(--border); }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg-card); text-align: left; }
+        .spec-table th, .spec-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-2); }
+        .spec-table th { background: rgba(255,255,255,0.04); color: #ffffff; font-weight: 700; }
         .alert-box {
             background: rgba(16, 185, 129, 0.08);
             border-left: 4px solid #10b981;
@@ -396,19 +409,49 @@
             <h2>Step 2: Star-Ground Wiring &amp; Power Bus</h2>
             <p>Daisy-chaining ground wires between a high-current Class-D amp and a sensitive 5V logic rail creates a ground loop&mdash;heard as a high-pitched whine whenever Bluetooth is searching or audio is paused. Use a <strong>star-ground topology</strong> where all negative returns meet at one physical node right at the battery/switch.</p>
 
-            <pre class="wiring-diagram">[12V Li-Ion Pack + BMS]
-   │
-   ├──(+)──[ 5A Main Switch ]──┬──(+)──► [TPA3110 Amplifier VCC]
-   │                           │
-   │                           └──(+)──► [LM2596 IN+] ──(5.0V OUT+)──► [BT / LEDs]
-   │
-   └──(-)──[ STAR GROUND NODE ]──┬──(-)──► [TPA3110 Amplifier GND]
-                                 │
-                                 └──(-)──► [LM2596 IN- / OUT-]
+            <div class="mermaid-wrap">
+                <pre class="mermaid">
+flowchart TB
+    BAT["12V 3S Li-Ion Pack + 10A BMS\n(11.1V Nom / 12.6V Max)"]
+    CHG["5.5x2.1mm DC Charge Jack\n(12.6V 2A CC/CV Input)"]
+    SW["10A SPST Latching Rocker Switch"]
+    STAR["STAR GROUND NODE\n(Single Physical Junction)"]
+    CAP["1000uF / 25V Low-ESR Cap\n(Across Amp VCC/GND)"]
+    AMP["TPA3110 Class-D Amp\n(VCC: 8-24V | BTL Outputs)"]
+    BUCK["LM2596 Buck Converter\n(Calibrated to 5.00V OUT)"]
+    AUX["Status LEDs / External BT Rail\n(5.0V Regulated)"]
+    SPKL["Left 4-Ohm Driver\n(15W-25W RMS)"]
+    SPKR["Right 4-Ohm Driver\n(15W-25W RMS)"]
 
-[TPA3110 Output]
-   ├── L+ / L- ──(18 AWG)──► Left 4Ω Full-Range Driver
-   └── R+ / R- ──(18 AWG)──► Right 4Ω Full-Range Driver</pre>
+    CHG -->|"+ 18 AWG"| BAT
+    CHG -->|"- 18 AWG"| STAR
+    BAT -->|"P+ 16 AWG Red"| SW
+    BAT -->|"P- 16 AWG Black"| STAR
+    SW -->|"Switched +12V (16 AWG)"| CAP
+    CAP -->|"VCC (16 AWG)"| AMP
+    SW -->|"Switched +12V (18 AWG)"| BUCK
+    STAR -->|"GND (16 AWG)"| AMP
+    STAR -->|"IN- (18 AWG)"| BUCK
+    BUCK -->|"OUT+ 5.00V (22 AWG)"| AUX
+    BUCK -->|"OUT- GND (22 AWG)"| AUX
+    AMP -->|"L+ / L- Twisted 18 AWG"| SPKL
+    AMP -->|"R+ / R- Twisted 18 AWG"| SPKR
+                </pre>
+            </div>
+
+            <h3>Pin-to-Pin Wiring Matrix</h3>
+            <div class="spec-table-wrap">
+                <table class="spec-table">
+                    <thead><tr><th>From Terminal</th><th>To Terminal</th><th>Wire Gauge</th><th>Signal / Voltage</th><th>Critical Rule</th></tr></thead>
+                    <tbody>
+                        <tr><td>Battery <code>P+</code></td><td>Rocker Switch Pin 1</td><td>16 AWG Red</td><td>10.0V&ndash;12.6V DC</td><td>Keep lead under 15 cm</td></tr>
+                        <tr><td>Rocker Switch Pin 2</td><td>TPA3110 <code>VCC</code> &amp; LM2596 <code>IN+</code></td><td>16 / 18 AWG Red</td><td>Switched 12V Bus</td><td>Parallel 1000&micro;F/25V cap at amp</td></tr>
+                        <tr><td>Battery <code>P-</code></td><td>Star-Ground Node</td><td>16 AWG Black</td><td>0V Reference</td><td>All grounds meet here only</td></tr>
+                        <tr><td>LM2596 <code>OUT+ / OUT-</code></td><td>5V Aux / BT Module</td><td>22 AWG</td><td>5.00V Regulated</td><td>Verify 5.00V before connecting</td></tr>
+                        <tr><td>TPA3110 <code>L+/L-</code> &amp; <code>R+/R-</code></td><td>Left &amp; Right 4&Omega; Drivers</td><td>18 AWG Twisted</td><td>BTL Audio Output</td><td>Never tie L- and R- together</td></tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h3>Wiring Checklist</h3>
             <ul>
@@ -498,5 +541,9 @@
     </footer>
 
     <script src="../js/main.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'dark', themeVariables: { primaryColor: '#0f172a', primaryTextColor: '#f8fafc', primaryBorderColor: '#10b981', lineColor: '#38bdf8', secondaryColor: '#1e293b', tertiaryColor: '#0b0f19' } });
+    </script>
 </body>
 </html>

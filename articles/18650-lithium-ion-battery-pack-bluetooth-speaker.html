@@ -94,6 +94,11 @@
         .article-body a { color: var(--accent); font-weight: 600; text-decoration: underline; }
         .article-body code { background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 5px; font-size: 0.9em; color: #6ee7b7; }
         .wiring-diagram { background: #0b0f19; border: 1px solid var(--border); border-radius: 14px; padding: 22px; overflow-x: auto; margin: 26px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.55; color: #93c5fd; }
+        .mermaid-wrap { background: #0b0f19; border: 1px solid var(--border); border-radius: 14px; padding: 22px; overflow-x: auto; margin: 26px 0; text-align: center; }
+        .spec-table-wrap { overflow-x: auto; margin: 26px 0; border-radius: 12px; border: 1px solid var(--border); }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg-card); text-align: left; }
+        .spec-table th, .spec-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-2); }
+        .spec-table th { background: rgba(255,255,255,0.04); color: #ffffff; font-weight: 700; }
         .alert-box { background: rgba(16, 185, 129, 0.08); border-left: 4px solid #10b981; padding: 18px 22px; border-radius: 0 12px 12px 0; margin: 28px 0; font-size: 15px; color: var(--text-2); }
         .alert-box strong { color: #ffffff; }
         .bom-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin: 28px 0; }
@@ -162,19 +167,47 @@
 
             <h2>3S BMS Wiring Topology</h2>
             <p>If you are integrating a bare 3S BMS into a custom 18650 pack:</p>
-            <pre class="wiring-diagram">Cell 1 (3.7V) ──[+]──► B+ (12.6V) ──► BMS B+
-  │ [-]
-  ├───────────► BM2 (8.4V) ──► BMS B2
-Cell 2 (3.7V)
-  │ [-]
-  ├───────────► BM1 (4.2V) ──► BMS B1
-Cell 3 (3.7V)
-  │ [-] ──────► B- (0V)    ──► BMS B-
+            <div class="mermaid-wrap">
+                <pre class="mermaid">
+flowchart TB
+    C3["Cell Group 3 (3.7V Nom)"]
+    C2["Cell Group 2 (3.7V Nom)"]
+    C1["Cell Group 1 (3.7V Nom)"]
+    BMS["3S 20A BMS Protection Board\n(B- | B1 | B2 | B+ | P+ | P-)"]
+    FUSE["5A Inline Fuse"]
+    SW["10A Main Switch"]
+    CHG["5.5x2.1mm Charge Jack\n(12.6V 2A CC/CV Charger)"]
+    AMP["TPA3110 Amp VCC/GND"]
+    BUCK["LM2596 Buck IN+/IN-"]
 
-BMS Output:
-  P+ ──[ 5A Fuse ]──[ Main Switch ]──┬──► TPA3110 VCC
-                                     └──► LM2596 IN+ (5V Out)
-  P- ───────────────────────────────────► Star Ground Node</pre>
+    C1 -->|"0V Ref"| BMS
+    C1 -->|"4.2V Tap -> B1"| BMS
+    C2 -->|"8.4V Tap -> B2"| BMS
+    C3 -->|"12.6V -> B+"| BMS
+    C1 --- C2 --- C3
+    BMS -->|"P+ (16 AWG)"| FUSE
+    FUSE --> SW
+    SW -->|"Switched +12V"| AMP
+    SW -->|"Switched +12V"| BUCK
+    CHG -->|"+12.6V"| BMS
+    BMS -->|"P- Star Ground"| AMP
+    BMS -->|"P- Star Ground"| BUCK
+                </pre>
+            </div>
+
+            <h3>3S BMS Pad Voltage Verification Table</h3>
+            <div class="spec-table-wrap">
+                <table class="spec-table">
+                    <thead><tr><th>BMS Pad</th><th>Connection</th><th>Nominal Voltage (vs B-)</th><th>Full Charge (vs B-)</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>B-</code></td><td>Pack Negative (Cell 1 -)</td><td>0.0V</td><td>0.0V</td></tr>
+                        <tr><td><code>B1</code></td><td>Series Node (Cell 1+ / Cell 2-)</td><td>3.7V</td><td>4.2V</td></tr>
+                        <tr><td><code>B2</code></td><td>Series Node (Cell 2+ / Cell 3-)</td><td>7.4V</td><td>8.4V</td></tr>
+                        <tr><td><code>B+</code></td><td>Pack Positive (Cell 3 +)</td><td>11.1V</td><td>12.6V</td></tr>
+                        <tr><td><code>P+ / P-</code></td><td>Charge &amp; Load Output</td><td>11.1V (through 5A fuse)</td><td>12.6V</td></tr>
+                    </tbody>
+                </table>
+            </div>
             <p><strong>Critical Rule:</strong> Never solder directly to 18650 cell terminals with a standard iron&mdash;use nickel strips and a spot welder, or buy a pre-welded <a href="https://link.amazon/B0fTFQlm8" target="_blank" rel="nofollow sponsored noopener">12V Lithium-Ion Pack</a> with BMS included.</p>
 
             <h2>Runtime &amp; Voltage-Sag Math</h2>
@@ -229,5 +262,9 @@ BMS Output:
         </div>
     </footer>
     <script src="../js/main.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'dark', themeVariables: { primaryColor: '#0f172a', primaryTextColor: '#f8fafc', primaryBorderColor: '#10b981', lineColor: '#38bdf8', secondaryColor: '#1e293b', tertiaryColor: '#0b0f19' } });
+    </script>
 </body>
 </html>

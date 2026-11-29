@@ -93,6 +93,11 @@
         .article-body strong { color: #ffffff; }
         .article-body a { color: var(--accent); font-weight: 600; text-decoration: underline; }
         .wiring-diagram { background: #0b0f19; border: 1px solid var(--border); border-radius: 14px; padding: 22px; overflow-x: auto; margin: 26px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.55; color: #93c5fd; }
+        .mermaid-wrap { background: #0b0f19; border: 1px solid var(--border); border-radius: 14px; padding: 22px; overflow-x: auto; margin: 26px 0; text-align: center; }
+        .spec-table-wrap { overflow-x: auto; margin: 26px 0; border-radius: 12px; border: 1px solid var(--border); }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg-card); text-align: left; }
+        .spec-table th, .spec-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-2); }
+        .spec-table th { background: rgba(255,255,255,0.04); color: #ffffff; font-weight: 700; }
         .alert-box { background: rgba(16, 185, 129, 0.08); border-left: 4px solid #10b981; padding: 18px 22px; border-radius: 0 12px 12px 0; margin: 28px 0; font-size: 15px; color: var(--text-2); }
         .alert-box strong { color: #ffffff; }
         .bom-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin: 28px 0; }
@@ -158,6 +163,39 @@
                     <li><strong><a href="https://link.amazon/B0cG4Gm4O" target="_blank" rel="nofollow sponsored noopener">LM2596 Voltage Regulator</a>:</strong> Mount alongside the amp board away from speaker magnets.</li>
                     <li><strong>Enclosure &amp; Acoustic Materials:</strong> <a href="https://link.amazon/B07bF2Gly" target="_blank" rel="nofollow sponsored noopener">Black PLA 1.75mm Filament</a> (for indoor builds; use PETG/ASA for hot cars), <a href="https://link.amazon/B0jbcZMi8" target="_blank" rel="nofollow sponsored noopener">Passive Radiator</a> or <a href="https://link.amazon/B013vzcD8" target="_blank" rel="nofollow sponsored noopener">Bass-Reflex Port Tube</a>, <a href="https://link.amazon/B03gSYiCo" target="_blank" rel="nofollow sponsored noopener">Closed-Cell EVA Foam Gasket Tape</a>, and <a href="https://link.amazon/B0alONrVu" target="_blank" rel="nofollow sponsored noopener">Acoustic Polyfill Stuffing</a>.</li>
                 </ul>
+            </div>
+
+            <h2>Dual-Chamber Mechanical &amp; Acoustic Layout</h2>
+            <p>Isolating the electronics bay from the pressurized acoustic chamber prevents air leaks around switches/jacks and keeps the battery from vibrating against the baffle:</p>
+            <div class="mermaid-wrap">
+                <pre class="mermaid">
+flowchart LR
+    subgraph AC["Pressurized Acoustic Chamber (Airtight)"]
+        DRV["4-Ohm Full-Range Drivers\n(2mm EVA Foam Gasket)"]
+        FILL["50% Acoustic Polyfill\n(Dampens Standing Waves)"]
+        PR["Passive Radiator OR\n32mm Flared Bass-Reflex Port"]
+    end
+    WALL["Sealed Internal Bulkhead\n(Silicone / Epoxy Wire Pass-Through)"]
+    subgraph EB["Isolated Rear Electronics Bay"]
+        AMP["TPA3110 Amp on M3 Standoffs\n(10mm Heatsink Clearance)"]
+        BAT["12V 3S Li-Ion Pack\n(EVA Foam + Velcro Strap)"]
+        BUCK["LM2596 5V Buck + Switch + DC Jack"]
+    end
+
+    AMP -->|"18 AWG Speaker Leads"| WALL
+    WALL -->|"Airtight Sealed"| DRV
+                </pre>
+            </div>
+
+            <h3>Enclosure Volume &amp; Port Tuning Reference</h3>
+            <div class="spec-table-wrap">
+                <table class="spec-table">
+                    <thead><tr><th>Driver Size</th><th>Sealed Volume (per driver)</th><th>Ported Volume (per driver)</th><th>Port ID &times; Length (60Hz)</th><th>3D Print Wall Spec</th></tr></thead>
+                    <tbody>
+                        <tr><td>3-Inch Full-Range (15W)</td><td>1.5L&ndash;2.0L (+50% Polyfill)</td><td>2.5L&ndash;3.0L</td><td>32mm ID &times; 20 cm</td><td>5 Perimeters (4mm), 45% Gyroid</td></tr>
+                        <tr><td>4-Inch Full-Range (25W)</td><td>2.2L&ndash;2.8L (+50% Polyfill)</td><td>3.2L&ndash;4.0L</td><td>38mm ID &times; 22 cm</td><td>6 Perimeters (4.5mm), 50% Gyroid</td></tr>
+                    </tbody>
+                </table>
             </div>
 
             <h2>1. Sizing Internal Volume (Sealed vs. Ported)</h2>
@@ -227,5 +265,9 @@ L ≈ 22.3 - 2.34 ≈ 20.0 cm (use a 90° elbow inside the box if needed)</pre>
         </div>
     </footer>
     <script src="../js/main.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'dark', themeVariables: { primaryColor: '#0f172a', primaryTextColor: '#f8fafc', primaryBorderColor: '#10b981', lineColor: '#38bdf8', secondaryColor: '#1e293b', tertiaryColor: '#0b0f19' } });
+    </script>
 </body>
 </html>

@@ -94,6 +94,11 @@
         .article-body strong { color: #ffffff; }
         .article-body a { color: var(--accent); font-weight: 600; text-decoration: underline; }
         .article-body code { background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 5px; font-size: 0.9em; color: #6ee7b7; }
+        .mermaid-wrap { background: #0b0f19; border: 1px solid var(--border); border-radius: 14px; padding: 22px; overflow-x: auto; margin: 26px 0; text-align: center; }
+        .spec-table-wrap { overflow-x: auto; margin: 26px 0; border-radius: 12px; border: 1px solid var(--border); }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg-card); text-align: left; }
+        .spec-table th, .spec-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-2); }
+        .spec-table th { background: rgba(255,255,255,0.04); color: #ffffff; font-weight: 700; }
         .alert-box { background: rgba(16, 185, 129, 0.08); border-left: 4px solid #10b981; padding: 18px 22px; border-radius: 0 12px 12px 0; margin: 28px 0; font-size: 15px; color: var(--text-2); }
         .alert-box strong { color: #ffffff; }
         .bom-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin: 28px 0; }
@@ -163,6 +168,48 @@
             <h2>How TWS Pairing Works Under the Hood</h2>
             <p>In a TWS setup, your phone connects only to <strong>Speaker A (Primary)</strong> over A2DP Bluetooth. Speaker A decodes the stereo stream, plays the Left channel locally, and forwards the Right channel wirelessly to <strong>Speaker B (Secondary)</strong> with synchronized clock timing.</p>
 
+            <div class="mermaid-wrap">
+                <pre class="mermaid">
+flowchart TB
+    PH["Phone / Source (A2DP Bluetooth)"]
+    subgraph UA["Speaker Unit A (Left / Primary)"]
+        BATA["12V 3S Li-Ion Pack"] --> BUCKA["LM2596 (5.0V) + 3.8V Drop"]
+        BUDA["Salvaged TWS Bud A PCB\n(Left Channel)"]
+        AMPA["TPA3110 Amp A"]
+        DRVA["Left 4-Ohm Driver"]
+        BUCKA -->|"3.8V-4.2V"| BUDA
+        BATA -->|"12V Direct"| AMPA
+        BUDA -->|"Speaker Pads -> Audio In"| AMPA
+        AMPA -->|"18 AWG"| DRVA
+    end
+    subgraph UB["Speaker Unit B (Right / Secondary)"]
+        BATB["12V 3S Li-Ion Pack"] --> BUCKB["LM2596 (5.0V) + 3.8V Drop"]
+        BUDB["Salvaged TWS Bud B PCB\n(Right Channel)"]
+        AMPB["TPA3110 Amp B"]
+        DRVB["Right 4-Ohm Driver"]
+        BUCKB -->|"3.8V-4.2V"| BUDB
+        BATB -->|"12V Direct"| AMPB
+        BUDB -->|"Speaker Pads -> Audio In"| AMPB
+        AMPB -->|"18 AWG"| DRVB
+    end
+
+    PH -->|"Bluetooth A2DP"| BUDA
+    BUDA <-->|"Wireless TWS Clock & R-Channel Sync"| BUDB
+                </pre>
+            </div>
+
+            <h3>3-Band Acoustic EQ &amp; Protection Targets</h3>
+            <div class="spec-table-wrap">
+                <table class="spec-table">
+                    <thead><tr><th>Frequency</th><th>Filter Type</th><th>Gain / Slope</th><th>Acoustic Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td>55Hz&ndash;65Hz</td><td>High-Pass Filter (HPF)</td><td>24 dB/oct Linkwitz-Riley</td><td>Protects 3"&ndash;4" cones from sub-bass over-excursion</td></tr>
+                        <tr><td>120Hz</td><td>Low-Shelf Boost</td><td>+3.0 dB (Q = 0.7)</td><td>Baffle-step compensation for compact enclosures</td></tr>
+                        <tr><td>300Hz</td><td>Parametric Dip</td><td>-2.5 to -3.0 dB (Q = 1.4)</td><td>Removes boxy lower-midrange cabinet resonance</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
             <h3>Setup Checklist for Zero-Drop TWS Sync</h3>
             <ol>
                 <li><strong>Identical Firmware:</strong> Both Bluetooth boards must run the exact same TWS-enabled firmware and share the same pairing key trigger.</li>
@@ -215,5 +262,9 @@
         </div>
     </footer>
     <script src="../js/main.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'dark', themeVariables: { primaryColor: '#0f172a', primaryTextColor: '#f8fafc', primaryBorderColor: '#10b981', lineColor: '#38bdf8', secondaryColor: '#1e293b', tertiaryColor: '#0b0f19' } });
+    </script>
 </body>
 </html>

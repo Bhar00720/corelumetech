@@ -94,6 +94,11 @@
         .article-body a { color: var(--accent); font-weight: 600; text-decoration: underline; }
         .article-body code { background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 5px; font-size: 0.9em; color: #6ee7b7; }
         .wiring-diagram { background: #0b0f19; border: 1px solid var(--border); border-radius: 14px; padding: 22px; overflow-x: auto; margin: 26px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.55; color: #93c5fd; }
+        .mermaid-wrap { background: #0b0f19; border: 1px solid var(--border); border-radius: 14px; padding: 22px; overflow-x: auto; margin: 26px 0; text-align: center; }
+        .spec-table-wrap { overflow-x: auto; margin: 26px 0; border-radius: 12px; border: 1px solid var(--border); }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--bg-card); text-align: left; }
+        .spec-table th, .spec-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-2); }
+        .spec-table th { background: rgba(255,255,255,0.04); color: #ffffff; font-weight: 700; }
         .alert-box { background: rgba(16, 185, 129, 0.08); border-left: 4px solid #10b981; padding: 18px 22px; border-radius: 0 12px 12px 0; margin: 28px 0; font-size: 15px; color: var(--text-2); }
         .alert-box strong { color: #ffffff; }
         .bom-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin: 28px 0; }
@@ -167,10 +172,44 @@
 
             <h2>Step 1: Isolate High-Current &amp; Logic Grounds</h2>
             <p>Never daisy-chain the negative wire from the battery &rarr; amplifier &rarr; buck converter &rarr; Bluetooth module. Instead, wire a <strong>star-ground node</strong> directly at the main power switch or battery negative terminal:</p>
-            <pre class="wiring-diagram">[12V Li-Ion Pack (-)] ──► [STAR GROUND BUSBAR / NODE]
-                              ├──(16 AWG)──► TPA3110 GND
-                              ├──(18 AWG)──► LM2596 IN-
-                              └──(22 AWG)──► Status LEDs / Aux GND</pre>
+            <div class="mermaid-wrap">
+                <pre class="mermaid">
+flowchart TB
+    BAT["12V 3S Li-Ion Pack (P+ / P-)"]
+    STAR["STAR GROUND NODE\n(Single Low-Impedance Node)"]
+    SW["Main Power Switch (10A)"]
+    RES["1000uF 25V Low-ESR + 100nF\n(Bulk Decoupling at Amp)"]
+    AMP["TPA3110 / TPA3116D2\nClass-D Power Stage"]
+    BUCK["LM2596 Buck Converter\n(12V -> 5.00V)"]
+    FILT["470uF 25V + 100nF\nBuck Output Ripple Filter"]
+    ISO["B0505S-1W Galvanic Isolator\n(5V In -> Isolated 5V Out)"]
+    BT["Standalone Bluetooth Receiver\n(Isolated AGND)"]
+
+    BAT -->|"P+ 16 AWG"| SW
+    BAT -->|"P- 16 AWG"| STAR
+    SW -->|"12V 16 AWG"| RES
+    RES -->|"VCC"| AMP
+    STAR -->|"GND 16 AWG"| AMP
+    SW -->|"12V 18 AWG"| BUCK
+    STAR -->|"IN- 18 AWG"| BUCK
+    BUCK -->|"OUT+ / OUT-"| FILT
+    FILT -->|"+Vin / -Vin"| ISO
+    ISO -->|"+Vout / -Vout (No DC Ground Loop)"| BT
+    BT -->|"L / R / AGND (Shielded 22 AWG)"| AMP
+                </pre>
+            </div>
+
+            <h3>Noise &amp; Brownout Troubleshooting Matrix</h3>
+            <div class="spec-table-wrap">
+                <table class="spec-table">
+                    <thead><tr><th>Symptom</th><th>Root Cause</th><th>Exact Fix</th></tr></thead>
+                    <tbody>
+                        <tr><td>High-pitched whine when BT searches</td><td>Shared ground loop between amp &amp; 5V BT</td><td>Star-ground at battery <code>P-</code> + add <code>B0505S-1W</code> isolator</td></tr>
+                        <tr><td>150kHz switching hiss at idle</td><td>Unfiltered LM2596 output ripple</td><td>Add 470&micro;F electrolytic + 100nF ceramic on <code>OUT+/OUT-</code></td></tr>
+                        <tr><td>Audio cuts out on heavy bass hits</td><td>Battery lead inductance / voltage sag</td><td>Solder 1000&micro;F / 25V low-ESR cap across amp <code>VCC/GND</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h2>Step 2: Filter the LM2596 5V Rail</h2>
             <p>The <a href="https://link.amazon/B0cG4Gm4O" target="_blank" rel="nofollow sponsored noopener">LM2596 Voltage Regulator</a> switches at ~150kHz. Always calibrate it to <strong>5.00V</strong> with a multimeter before connecting any load, then add a <strong>470&micro;F electrolytic + 100nF ceramic capacitor</strong> across <code>OUT+</code> and <code>OUT-</code> right at the load to suppress switching ripple.</p>
@@ -224,5 +263,9 @@
         </div>
     </footer>
     <script src="../js/main.js"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'dark', themeVariables: { primaryColor: '#0f172a', primaryTextColor: '#f8fafc', primaryBorderColor: '#10b981', lineColor: '#38bdf8', secondaryColor: '#1e293b', tertiaryColor: '#0b0f19' } });
+    </script>
 </body>
 </html>
