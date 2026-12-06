@@ -25,7 +25,7 @@
     <meta name="twitter:description" content="Master War Tanks with our complete strategy guide. Learn projectile trajectory math, terrain destruction tactics, and weapon loadout secrets.">
     <meta name="twitter:image" content="https://tanks.game.corelumetech.in/og-image.png">
     <meta name="ad-enabled" content="true">
-    <script src="https://quge5.com/88/tag.min.js" data-zone="257134" async data-cfasync="false"></script>
+    <!-- Monetag disabled: <script src="https://quge5.com/88/tag.min.js" data-zone="257134" async data-cfasync="false"></script> -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4265727209161072" crossorigin="anonymous"></script>
     <!-- JSON-LD: Article + FAQPage -->
     <script type="application/ld+json">
@@ -103,7 +103,7 @@
             font-size: 22px;
             font-weight: 700;
             margin: 30px 0 15px;
-            color: white;
+            color: var(--text);
         }
         .guide-article p {
             font-size: 16px;
@@ -149,14 +149,14 @@
             margin-bottom: 20px;
         }
         .faq-item {
-            background: rgba(255,255,255,0.02);
+            background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 15px;
         }
         .faq-item h4 {
-            color: white;
+            color: var(--text);
             font-size: 18px;
             margin-bottom: 10px;
             font-weight: 600;
@@ -352,5 +352,6 @@
     </footer>
 
     <script src="js/main.js"></script>
+    <script src="js/readability.js"></script>
 </body>
 </html>

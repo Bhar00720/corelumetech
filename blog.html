@@ -27,78 +27,80 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4265727209161072" crossorigin="anonymous"></script>
     <style>
         .blog-header {
-            padding: 140px 0 60px;
-            text-align: center;
-            background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg) 100%);
+            padding: 120px 0 40px;
         }
         .blog-header h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
+            font-size: clamp(32px, 4.5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin: 16px 0 12px;
+            color: var(--text);
         }
         .blog-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 40px;
-            padding: 60px 0 120px;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 20px;
+            padding: 12px 0 96px;
         }
         .article-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 20px;
+            border-radius: 16px;
+            box-shadow: var(--inset-highlight);
             overflow: hidden;
-            transition: all 0.3s;
+            transition: border-color 0.2s ease, transform 0.2s ease;
             display: flex;
             flex-direction: column;
         }
         .article-card:hover {
-            border-color: rgba(34, 197, 94, 0.3);
-            transform: translateY(-5px);
-            box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
         }
         .article-img {
             width: 100%;
-            height: 200px;
-            background: #252538;
+            height: 176px;
+            background: var(--bg-surface);
             object-fit: cover;
+            border-bottom: 1px solid var(--border);
         }
         .article-content {
-            padding: 30px;
+            padding: 22px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
         }
         .article-meta {
-            font-size: 13px;
+            font-size: 12px;
             color: var(--text-3);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             font-weight: 500;
         }
         .article-title {
-            font-size: 22px;
+            font-size: 18px;
             font-weight: 700;
-            margin-bottom: 15px;
-            line-height: 1.4;
-            color: white;
+            letter-spacing: -0.015em;
+            margin-bottom: 10px;
+            line-height: 1.35;
+            color: var(--text);
         }
         .article-excerpt {
-            font-size: 15px;
+            font-size: 14px;
             color: var(--text-2);
             line-height: 1.6;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             flex-grow: 1;
         }
         .article-read-more {
             color: var(--accent);
             font-weight: 600;
-            display: flex;
+            font-size: 13.5px;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             margin-top: auto;
         }
         .article-read-more:hover {
-            color: var(--accent-2);
-            gap: 12px;
-            text-decoration: underline;
+            color: var(--text);
         }
     </style>
 </head>
@@ -139,21 +141,29 @@
     <!-- ══ HEADER ══════════════════════════════════════════ -->
     <header class="blog-header">
         <div class="container">
-            <h1><span class="gradient-text">Gaming Blog</span> & Articles</h1>
-            <p style="color: var(--text-2); font-size: 18px; max-width: 700px; margin: 0 auto;">Explore deep dives into browser gaming, game development tutorials, strategy guides, and industry insights from the team that builds Corelume Tech's original HTML5 games.</p>
+            <span class="eyebrow">Engineering &amp; Guides</span>
+            <h1>Writing &amp; <span class="gradient-text">Benchmarks</span></h1>
+            <p style="color: var(--text-2); font-size: 16px; max-width: 600px;">Deep dives on browser games, productivity workflows, Chrome extensions, AI tools, and hardware.</p>
         </div>
     </header>
 
-    <!-- ══ EDITORIAL INTRO ════════════════════════════════ -->
-    <section class="container" style="max-width:900px; margin: 0 auto; padding: 40px 20px 0;">
-        <p style="font-size:17px; line-height:1.8; color:var(--text-2);">
-            Our blog covers everything from beginner-friendly game guides to advanced technical deep-dives into HTML5 Canvas physics engines. Whether you're looking for tips to dominate War Tanks, want to understand how procedural terrain generation works under the hood, or simply need a curated list of the best free browser games — you'll find it here. Every article is written by our development team based on real experience building and playing our games.
-        </p>
-    </section>
-
     <!-- ══ BLOG GRID ═══════════════════════════════════════ -->
     <section class="container">
-        <div class="blog-grid">
+        <div class="filter-toolbar" id="blogFilterBar">
+            <div class="filter-pills">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill" data-filter="apps">Apps &amp; Extensions</button>
+                <button class="filter-pill" data-filter="ai">AI &amp; Tools</button>
+                <button class="filter-pill" data-filter="games">Browser Games</button>
+                <button class="filter-pill" data-filter="seo">SEO &amp; Web</button>
+                <button class="filter-pill" data-filter="hardware">Hardware &amp; Audio</button>
+            </div>
+            <div class="search-input-wrap">
+                <span class="search-input-icon">&#128269;</span>
+                <input type="search" id="blogSearch" class="search-input" placeholder="Search articles..." aria-label="Search articles">
+            </div>
+        </div>
+        <div class="blog-grid" id="blogGrid">
             <!-- TWS Stereo Pairing & DSP Tuning Card -->
             <article class="article-card">
                 <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=80" alt="Dual TWS Stereo Bluetooth Speaker Setup and Audio Tuning" class="article-img">
