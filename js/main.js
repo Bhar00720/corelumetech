@@ -608,11 +608,108 @@ window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 50);
 });
 
+// ── UNIFIED SHARED LAYOUT (NAVBAR & FOOTER) ─────────────
+(function syncSharedLayout() {
+    const path = window.location.pathname || '';
+    if (path.includes('/focusflow/')) return; // Keep FocusFlow sub-site separate
+    const isArticle = path.includes('/articles/');
+    const prefix = isArticle ? '../' : '';
+
+    // Remove legacy top-app-banner if present
+    const legacyBanner = document.querySelector('.top-app-banner');
+    if (legacyBanner) legacyBanner.remove();
+
+    // Determine active nav item
+    const file = path.split('/').pop() || 'index.html';
+    const isHome = file === '' || file === 'index.html';
+    const isGameHub = file === 'game-hub.html' || file.startsWith('play-') || file === 'war-tanks-guide.html';
+    const isBlog = file === 'blog.html' || isArticle;
+    const isAbout = file === 'about.html';
+    const isContact = file === 'contact.html';
+    const isDca = file === 'crypto-dca-calculator.html';
+
+    // Standardize Navbar
+    const navbar = document.getElementById('navbar') || document.querySelector('nav.navbar');
+    if (navbar) {
+        navbar.innerHTML = `
+            <div class="container nav-container">
+                <a href="${prefix}index.html" class="nav-brand">
+                    <img src="${prefix}assets/logo.png" alt="Corelume Tech" class="nav-logo-img">
+                    <span class="nav-title">Corelume Tech</span>
+                </a>
+                <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="${prefix || '/'}" class="${isHome ? 'active' : ''}">Home</a></li>
+                    <li><a href="${prefix}index.html#apps" data-nav="apps">Products</a></li>
+                    <li><a href="${prefix}game-hub.html" class="${isGameHub ? 'active' : ''}">Game Hub</a></li>
+                    <li><a href="${prefix}crypto-dca-calculator.html" class="${isDca ? 'active' : ''}">DCA Tool</a></li>
+                    <li><a href="${prefix}blog.html" class="${isBlog ? 'active' : ''}">Blog</a></li>
+                    <li><a href="${prefix}about.html" class="${isAbout ? 'active' : ''}">About</a></li>
+                    <li><a href="${prefix}contact.html" class="${isContact ? 'active' : ''}">Contact</a></li>
+                    <li><button type="button" class="cmdk-trigger" id="cmdkTrigger" aria-label="Quick search"><span>Search</span><span class="cmdk-kbd">${/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '') ? '⌘K' : 'Ctrl K'}</span></button></li>
+                </ul>
+            </div>
+        `;
+    }
+
+    // Standardize Footer
+    const footer = document.querySelector('footer.footer');
+    if (footer) {
+        footer.innerHTML = `
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="${prefix || '/'}" class="nav-brand">
+                            <img src="${prefix}assets/logo.png" alt="Corelume Tech" class="nav-logo-img">
+                            <span class="nav-title">Corelume Tech</span>
+                        </a>
+                        <p>Independent software studio crafting instant HTML5 games, Android focus apps, and privacy-first Chrome extensions.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Products</h3>
+                        <a href="https://play.google.com/store/apps/details?id=com.focusflow.corelumetech" target="_blank" rel="noopener">FocusFlow (Android)</a>
+                        <a href="https://chromewebstore.google.com/detail/jobpulse-ghost-job-detect/ilhggbbploadlmibdpjiigjbmichfhnf" target="_blank" rel="noopener">JobPulse (Chrome)</a>
+                        <a href="https://chromewebstore.google.com/detail/tabvault-workspace-memory/kfhngacahibccdjofgmaaepnekhnlcdl" target="_blank" rel="noopener">TabVault (Chrome)</a>
+                        <a href="${prefix}crypto-dca-calculator.html">Crypto DCA Tool</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Games</h3>
+                        <a href="${prefix}game-hub.html">Game Hub</a>
+                        <a href="${prefix}play-war-tanks.html">War Tanks</a>
+                        <a href="${prefix}play-hex-blast.html">Hex Blast</a>
+                        <a href="${prefix}play-sky-dodge.html">Sky Dodge</a>
+                        <a href="${prefix}play-orb-clash.html">Orb Clash</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Company</h3>
+                        <a href="${prefix}blog.html">Blog</a>
+                        <a href="${prefix}about.html">About</a>
+                        <a href="${prefix}contact.html">Contact</a>
+                        <a href="${prefix}war-tanks-guide.html">War Tanks Guide</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Legal</h3>
+                        <a href="${prefix}privacy.html">Privacy Policy</a>
+                        <a href="${prefix}terms.html">Terms &amp; Conditions</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <span>&copy; 2026 Corelume Tech. All rights reserved.</span>
+                    <span>Built on the open web</span>
+                </div>
+            </div>
+        `;
+    }
+})();
+
 // Mobile menu toggle
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
-if (navToggle) {
+if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
         navLinks.classList.toggle('show');
     });
 }
@@ -620,7 +717,10 @@ if (navToggle) {
 // Close mobile menu on link click
 document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', () => {
-        navLinks.classList.remove('show');
+        if (navLinks) {
+            navLinks.classList.remove('open');
+            navLinks.classList.remove('show');
+        }
     });
 });
 
@@ -963,4 +1063,277 @@ setLanguage(getCurrentLang());
             startAutoPlay();
         }, 2500);
     });
+})();
+
+// ── MINIMALIST INTERACTIVE UI (SPOTLIGHT, TABS, FILTERS) ─
+document.addEventListener('DOMContentLoaded', () => {
+    // 0. Reading Progress Bar on Articles
+    if (window.location.pathname.includes('/articles/')) {
+        const bar = document.createElement('div');
+        bar.className = 'reading-progress-bar';
+        bar.id = 'readProgress';
+        document.body.appendChild(bar);
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+            bar.style.width = `${pct}%`;
+        }, { passive: true });
+    }
+    // 1. Bento Card Mouse Spotlight
+    document.querySelectorAll('.bento-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+    });
+
+    // 2. FocusFlow Interactive Feature Explorer
+    const explorer = document.getElementById('ffExplorer');
+    if (explorer) {
+        const tabs = explorer.querySelectorAll('.explorer-tab');
+        const panels = explorer.querySelectorAll('.explorer-panel');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+                tabs.forEach(t => {
+                    t.classList.toggle('active', t === tab);
+                    t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+                });
+                panels.forEach(p => {
+                    p.classList.toggle('active', p.dataset.panel === target);
+                });
+            });
+        });
+    }
+
+    // 3. Game Hub Genre Filter Pills
+    const gameFilterBar = document.getElementById('gameFilterBar');
+    const gameGrid = document.getElementById('gameHubGrid');
+    if (gameFilterBar && gameGrid) {
+        const pills = gameFilterBar.querySelectorAll('.filter-pill');
+        const cards = gameGrid.querySelectorAll('[data-genres]');
+        pills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                const genre = pill.dataset.genre;
+                pills.forEach(p => p.classList.toggle('active', p === pill));
+                cards.forEach(card => {
+                    const genres = card.dataset.genres || 'all';
+                    card.style.display = (genre === 'all' || genres.includes(genre)) ? '' : 'none';
+                });
+            });
+        });
+    }
+
+    // 4. Blog Live Search & Category Filter
+    const blogFilterBar = document.getElementById('blogFilterBar');
+    const blogGrid = document.getElementById('blogGrid');
+    const blogSearch = document.getElementById('blogSearch');
+    if (blogFilterBar && blogGrid) {
+        const pills = blogFilterBar.querySelectorAll('.filter-pill');
+        const cards = Array.from(blogGrid.querySelectorAll('.article-card'));
+        let activeFilter = 'all';
+
+        const categoryMap = {
+            apps: ['focusflow', 'adhd', 'pomodoro', 'chrome extension', 'jobpulse', 'tabvault', 'getclicpfast', 'video downloader'],
+            ai: ['ai', 'deepseek', 'chatgpt', 'gemini', 'notebooklm', 'coursera'],
+            games: ['game', 'tank', 'hex', 'sky dodge', 'orb', 'io ', 'unblocked', 'cps', 'click', 'webgpu', 'webgl', 'physics', 'couch co-op', '2-player'],
+            seo: ['seo', 'semrush', 'ahrefs', 'mangools', 'serpwatcher', 'adsterra', 'monetag', 'adsense', 'hostinger', 'bluehost', 'hosting'],
+            hardware: ['battery', 'bms', '18650', 'tws', 'dsp', 'speaker', 'mouse', 'keyboard', 'switch', 'reaction time']
+        };
+
+        function filterBlog() {
+            const query = (blogSearch ? blogSearch.value : '').trim().toLowerCase();
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                const matchesSearch = !query || text.includes(query);
+                let matchesCat = activeFilter === 'all';
+                if (!matchesCat && categoryMap[activeFilter]) {
+                    matchesCat = categoryMap[activeFilter].some(kw => text.includes(kw));
+                }
+                card.style.display = (matchesSearch && matchesCat) ? '' : 'none';
+            });
+        }
+
+        pills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                activeFilter = pill.dataset.filter;
+                pills.forEach(p => p.classList.toggle('active', p === pill));
+                filterBlog();
+            });
+        });
+
+        if (blogSearch) {
+            blogSearch.addEventListener('input', filterBlog);
+        }
+    }
+});
+
+// 9. Global Command Palette (⌘K / Ctrl+K / /)
+(function () {
+    function initCommandPalette() {
+        if (document.getElementById('cmdkOverlay')) return;
+        const isArticle = window.location.pathname.includes('/articles/');
+        const prefix = isArticle ? '../' : '';
+
+        const staticItems = [
+            { title: 'FocusFlow — Pomodoro & Deep Work Timer', type: 'App', url: prefix + 'focusflow/index.html', keywords: 'android app timer focusflow play store' },
+            { title: 'JobPulse — Smart Career & Job Tracker', type: 'Extension', url: prefix + 'index.html#apps', keywords: 'chrome extension job tracker' },
+            { title: 'TabVault — Privacy-First Tab Organizer', type: 'Extension', url: prefix + 'index.html#apps', keywords: 'chrome extension tabs workspace' },
+            { title: 'War Tanks — 3D Tactical Arena', type: 'Game', url: prefix + 'play-war-tanks.html', keywords: 'html5 game tank shooter' },
+            { title: 'Hex Blast — Neon Hexagonal Puzzle', type: 'Game', url: prefix + 'play-hex-blast.html', keywords: 'html5 game puzzle neon' },
+            { title: 'Sky Dodge — Endless Aerial Reflex', type: 'Game', url: prefix + 'play-sky-dodge.html', keywords: 'html5 game arcade reflex' },
+            { title: 'Orb Clash — Physics Arena Duel', type: 'Game', url: prefix + 'play-orb-clash.html', keywords: 'html5 game physics multiplayer' },
+            { title: 'Crypto DCA & Compounding Calculator', type: 'Tool', url: prefix + 'crypto-dca-calculator.html', keywords: 'bitcoin btc dca investment calculator' },
+            { title: 'Game Hub — All Browser Games', type: 'Page', url: prefix + 'game-hub.html', keywords: 'games arcade hub' },
+            { title: 'Blog & Engineering Articles', type: 'Page', url: prefix + 'blog.html', keywords: 'articles guides blog' },
+            { title: 'About Corelume Tech', type: 'Page', url: prefix + 'about.html', keywords: 'about studio team' },
+            { title: 'Contact & Support', type: 'Page', url: prefix + 'contact.html', keywords: 'contact email support' }
+        ];
+
+        let allItems = [...staticItems];
+        let articlesLoaded = false;
+
+        const overlay = document.createElement('div');
+        overlay.className = 'cmdk-overlay';
+        overlay.id = 'cmdkOverlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', 'Quick Search');
+        overlay.innerHTML = `
+            <div class="cmdk-modal">
+                <input type="text" class="cmdk-input" id="cmdkInput" placeholder="Search apps, games, tools, and 34+ articles..." autocomplete="off" />
+                <div class="cmdk-list" id="cmdkList"></div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+
+        const input = document.getElementById('cmdkInput');
+        const list = document.getElementById('cmdkList');
+        let activeIndex = 0;
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+        }
+
+        function renderList(query) {
+            const q = (query || '').trim().toLowerCase();
+            const matches = q
+                ? allItems.filter(item =>
+                    item.title.toLowerCase().includes(q) ||
+                    item.type.toLowerCase().includes(q) ||
+                    (item.keywords && item.keywords.toLowerCase().includes(q))
+                ).slice(0, 14)
+                : allItems.slice(0, 10);
+
+            if (activeIndex >= matches.length) activeIndex = 0;
+
+            if (!matches.length) {
+                list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-3);font-size:13px;">No matching apps, games, or articles found.</div>';
+                return;
+            }
+
+            list.innerHTML = matches.map((item, idx) => `
+                <a class="cmdk-item${idx === activeIndex ? ' active' : ''}" href="${escapeHtml(item.url)}" data-idx="${idx}">
+                    <span>${escapeHtml(item.title)}</span>
+                    <span class="cmdk-type">${escapeHtml(item.type)}</span>
+                </a>
+            `).join('');
+        }
+
+        function loadArticlesOnce() {
+            if (articlesLoaded) return;
+            articlesLoaded = true;
+            fetch(prefix + 'data/articles.json')
+                .then(res => (res.ok ? res.json() : []))
+                .then(articles => {
+                    if (!Array.isArray(articles)) return;
+                    const mapped = articles
+                        .filter(a => a && a.title && a.fileUrl)
+                        .map(a => ({
+                            title: a.title,
+                            type: a.category || 'Article',
+                            url: prefix + a.fileUrl,
+                            keywords: (a.tags || []).join(' ') + ' ' + (a.excerpt || '')
+                        }));
+                    allItems = [...staticItems, ...mapped];
+                    if (overlay.classList.contains('open')) {
+                        renderList(input.value);
+                    }
+                })
+                .catch(() => {});
+        }
+
+        function openCmdk() {
+            loadArticlesOnce();
+            activeIndex = 0;
+            overlay.classList.add('open');
+            input.value = '';
+            renderList('');
+            setTimeout(() => input.focus(), 20);
+        }
+
+        function closeCmdk() {
+            overlay.classList.remove('open');
+        }
+
+        const trigger = document.getElementById('cmdkTrigger');
+        if (trigger) {
+            trigger.addEventListener('click', openCmdk);
+        }
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeCmdk();
+        });
+
+        input.addEventListener('input', () => {
+            activeIndex = 0;
+            renderList(input.value);
+        });
+
+        input.addEventListener('keydown', (e) => {
+            const items = list.querySelectorAll('.cmdk-item');
+            if (!items.length) return;
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                activeIndex = (activeIndex + 1) % items.length;
+                items.forEach((el, i) => el.classList.toggle('active', i === activeIndex));
+                items[activeIndex].scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                activeIndex = (activeIndex - 1 + items.length) % items.length;
+                items.forEach((el, i) => el.classList.toggle('active', i === activeIndex));
+                items[activeIndex].scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'Enter') {
+                const target = items[activeIndex];
+                if (target) {
+                    e.preventDefault();
+                    window.location.href = target.getAttribute('href');
+                }
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            const isCmdK = (e.metaKey || e.ctrlKey) && !e.altKey && (e.key.toLowerCase() === 'k' || e.code === 'KeyK');
+            const target = e.target;
+            const isTyping = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+            const isSlash = e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !isTyping;
+
+            if (isCmdK || (isSlash && !overlay.classList.contains('open'))) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (overlay.classList.contains('open')) closeCmdk();
+                else openCmdk();
+            } else if (e.key === 'Escape' && overlay.classList.contains('open')) {
+                e.preventDefault();
+                closeCmdk();
+            }
+        }, true);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCommandPalette);
+    } else {
+        initCommandPalette();
+    }
 })();
