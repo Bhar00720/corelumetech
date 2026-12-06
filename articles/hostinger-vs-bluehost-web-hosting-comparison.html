@@ -65,233 +65,6 @@
 
     <!-- AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4265727209161072" crossorigin="anonymous"></script>
-
-    <style>
-        .article-header { padding: 120px 0 40px; text-align: center; }
-        .article-header h1 { font-size: clamp(30px, 4.5vw, 48px); font-weight: 900; margin-bottom: 20px; line-height: 1.25; }
-        .article-meta { color: var(--text-3); font-size: 15px; font-weight: 500; }
-        .article-hero-img { width: 100%; max-width: 900px; height: 450px; object-fit: cover; border-radius: 20px; margin: 30px auto 0; display: block; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 1px solid var(--border); }
-        
-        .content-body { max-width: 800px; margin: 0 auto; padding: 0 20px 100px; }
-        .content-body h2 { font-size: 28px; font-weight: 800; color: var(--accent); margin: 50px 0 20px; border-bottom: 1px solid rgba(34, 197, 94, 0.2); padding-bottom: 10px; }
-        .content-body h3 { font-size: 22px; font-weight: 700; color: white; margin: 32px 0 14px; }
-        .content-body p, .content-body ul, .content-body ol { font-size: 17px; line-height: 1.85; color: var(--text-2); margin-bottom: 24px; }
-        .content-body ul, .content-body ol { padding-left: 24px; }
-        .content-body li { margin-bottom: 12px; }
-        .content-body strong { color: #ffffff; }
-
-        /* Hostinger Discount CTA Box */
-        .hostinger-cta-box {
-            background: linear-gradient(135deg, rgba(103, 58, 227, 0.15) 0%, rgba(15, 23, 42, 0.95) 50%, rgba(34, 197, 94, 0.1) 100%);
-            border: 2px solid rgba(103, 58, 227, 0.5);
-            border-radius: 20px;
-            padding: 36px 28px;
-            margin: 40px 0;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(103, 58, 227, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-        .hostinger-cta-box::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 4px;
-            background: linear-gradient(90deg, #673ae3, #a855f7, #22c55e);
-        }
-        .hostinger-badge {
-            display: inline-block;
-            background: rgba(103, 58, 227, 0.25);
-            color: #c084fc;
-            border: 1px solid rgba(103, 58, 227, 0.5);
-            padding: 6px 18px;
-            border-radius: 50px;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-        }
-        .hostinger-cta-box h3 {
-            font-size: 26px;
-            font-weight: 900;
-            color: #ffffff;
-            margin: 0 0 10px;
-        }
-        .hostinger-cta-box p {
-            color: var(--text-2);
-            font-size: 16px;
-            max-width: 600px;
-            margin: 0 auto 20px;
-            line-height: 1.6;
-        }
-        .coupon-code-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: #0f172a;
-            border: 2px dashed #22c55e;
-            padding: 10px 22px;
-            border-radius: 12px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 20px;
-            font-weight: 800;
-            color: #4ade80;
-            margin-bottom: 24px;
-        }
-        .btn-hostinger-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #673ae3 0%, #4f46e5 100%);
-            color: #ffffff !important;
-            font-weight: 800;
-            font-size: 17px;
-            padding: 16px 40px;
-            border-radius: 14px;
-            text-decoration: none;
-            box-shadow: 0 10px 30px rgba(103, 58, 227, 0.5);
-            transition: all 0.3s ease;
-        }
-        .btn-hostinger-cta:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 15px 35px rgba(103, 58, 227, 0.7);
-            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
-        }
-
-        /* In-Text Referral Button Badge */
-        .ref-link-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(103, 58, 227, 0.18);
-            border: 1px solid rgba(103, 58, 227, 0.5);
-            color: #c084fc !important;
-            padding: 4px 14px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 14px;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            margin: 0 4px;
-            vertical-align: middle;
-        }
-        .ref-link-btn:hover {
-            background: #673ae3;
-            color: #ffffff !important;
-            transform: translateY(-1px);
-        }
-
-        /* Pros & Cons High Contrast Dark UI */
-        .pros-cons-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            margin: 35px 0 45px;
-        }
-        @media (max-width: 768px) {
-            .pros-cons-grid { grid-template-columns: 1fr; }
-        }
-        .pros-box {
-            background: rgba(34, 197, 94, 0.08);
-            border: 1px solid rgba(34, 197, 94, 0.4);
-            border-radius: 16px;
-            padding: 28px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        .pros-box h4 {
-            color: #22c55e;
-            font-size: 20px;
-            font-weight: 800;
-            margin-top: 0;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .pros-box ul { list-style: none !important; padding-left: 0 !important; margin-bottom: 0; }
-        .pros-box li {
-            color: #e2e8f0;
-            font-size: 15px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            line-height: 1.6;
-        }
-        .pros-box li::before { content: "✅"; font-size: 14px; flex-shrink: 0; }
-
-        .cons-box {
-            background: rgba(239, 68, 68, 0.08);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            border-radius: 16px;
-            padding: 28px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        .cons-box h4 {
-            color: #ef4444;
-            font-size: 20px;
-            font-weight: 800;
-            margin-top: 0;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .cons-box ul { list-style: none !important; padding-left: 0 !important; margin-bottom: 0; }
-        .cons-box li {
-            color: #e2e8f0;
-            font-size: 15px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            line-height: 1.6;
-        }
-        .cons-box li::before { content: "❌"; font-size: 14px; flex-shrink: 0; }
-
-        /* Custom Table */
-        .custom-table-wrapper {
-            overflow-x: auto;
-            margin: 30px 0;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-        .custom-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            background: var(--bg-card);
-        }
-        .custom-table th {
-            background: var(--bg-surface);
-            color: #fff;
-            font-weight: 700;
-            padding: 14px 18px;
-            border-bottom: 1px solid var(--border);
-        }
-        .custom-table td {
-            padding: 14px 18px;
-            color: var(--text-2);
-            border-bottom: 1px solid var(--border);
-            font-size: 15px;
-        }
-        .custom-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
-
-        .related-links {
-            margin-top: 50px;
-            padding-top: 30px;
-            border-top: 1px solid var(--border);
-        }
-        .related-links h3 { color: #fff; font-size: 20px; margin-bottom: 16px; }
-        .related-links a {
-            display: block;
-            color: var(--accent);
-            margin-bottom: 12px;
-            font-size: 16px;
-            text-decoration: none;
-        }
-        .related-links a:hover { text-decoration: underline; }
-    </style>
 </head>
 <body>
 
@@ -300,7 +73,7 @@
         <div class="container banner-content">
             <div class="banner-text">
                 <span class="banner-badge">Exclusive Offer</span>
-                <strong>Hostinger 20% Discount Coupon:</strong> Use code <code style="color:#4ade80;">WGXSRCEATYYZ</code> for up to 75% + 20% off.
+                <strong>Hostinger 20% Discount Coupon:</strong> Use code <code style="color: var(--accent);">WGXSRCEATYYZ</code> for up to 75% + 20% off.
             </div>
             <a href="https://www.hostinger.com/in?REFERRALCODE=WGXSRCEATYYZ" target="_blank" rel="nofollow sponsored" class="btn btn-banner">Claim 20% Discount</a>
         </div>
@@ -463,7 +236,7 @@
 
         <h2>4. Renewal Pricing & Value for Money</h2>
         <p>A common trap with budget web hosting is aggressive renewal price hikes. Bluehost frequently triples its monthly price upon renewal (jumping from $4.95/mo to $11.99+/mo) while charging extra for basic daily backups and domain privacy.</p>
-        <p>Hostinger maintains transparent renewal tiers, includes free unlimited SSL certificates, free WHOIS domain privacy protection, and automated weekly backups even on their most affordable tier. By applying the referral discount code <code style="color:#4ade80; font-weight:700;">WGXSRCEATYYZ</code>, your upfront savings are maximized for up to 48 months.</p>
+        <p>Hostinger maintains transparent renewal tiers, includes free unlimited SSL certificates, free WHOIS domain privacy protection, and automated weekly backups even on their most affordable tier. By applying the referral discount code <code style="color: var(--accent); font-weight:700;">WGXSRCEATYYZ</code>, your upfront savings are maximized for up to 48 months.</p>
 
         <!-- ══ PROS & CONS SHOWDOWN ══ -->
         <h2>5. Pros & Cons Showdown</h2>
@@ -555,5 +328,6 @@
     </footer>
 
     <script src="../js/main.js"></script>
+    <script src="../js/readability.js"></script>
 </body>
 </html>

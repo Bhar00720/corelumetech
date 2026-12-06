@@ -59,131 +59,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
-
-    <style>
-        .article-header { padding: 120px 0 40px; text-align: center; }
-        .article-header h1 { font-size: clamp(30px, 4.5vw, 48px); font-weight: 900; margin-bottom: 20px; line-height: 1.25; }
-        .article-meta { color: var(--text-3); font-size: 15px; font-weight: 500; }
-        .article-hero-img { width: 100%; max-width: 900px; height: 450px; object-fit: cover; border-radius: 20px; margin: 30px auto 0; display: block; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 1px solid var(--border); }
-        
-        .content-body { max-width: 800px; margin: 0 auto; padding: 0 20px 100px; }
-        .content-body h2 { font-size: 28px; font-weight: 800; color: var(--accent); margin: 50px 0 20px; border-bottom: 1px solid rgba(34, 197, 94, 0.2); padding-bottom: 10px; }
-        .content-body h3 { font-size: 22px; font-weight: 700; color: white; margin: 32px 0 14px; }
-        .content-body p, .content-body ul, .content-body ol { font-size: 17px; line-height: 1.85; color: var(--text-2); margin-bottom: 24px; }
-        .content-body ul, .content-body ol { padding-left: 24px; }
-        .content-body li { margin-bottom: 12px; }
-        .content-body strong { color: #ffffff; }
-
-        /* Game Showcase Cards */
-        .csl-game-card {
-            background: linear-gradient(135deg, rgba(255, 95, 31, 0.08) 0%, var(--bg-card) 60%, rgba(59, 130, 246, 0.08) 100%);
-            border: 1px solid rgba(255, 95, 31, 0.35);
-            border-radius: 20px;
-            padding: 30px;
-            margin: 35px 0;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-            position: relative;
-            overflow: hidden;
-        }
-        .csl-game-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 4px; height: 100%;
-            background: linear-gradient(180deg, #ff5f1f, #3b82f6);
-        }
-        .csl-game-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .csl-game-title {
-            font-size: 22px;
-            font-weight: 900;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 0;
-        }
-        .csl-game-badge {
-            background: rgba(255, 95, 31, 0.15);
-            border: 1px solid rgba(255, 95, 31, 0.4);
-            color: #ff7844;
-            padding: 4px 12px;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .csl-game-card p {
-            color: var(--text-2);
-            font-size: 15px;
-            line-height: 1.7;
-            margin-bottom: 20px;
-        }
-        .btn-csl-play {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #ff5f1f 0%, #ea580c 100%);
-            color: #ffffff !important;
-            font-weight: 800;
-            font-size: 15px;
-            padding: 12px 28px;
-            border-radius: 10px;
-            text-decoration: none;
-            box-shadow: 0 6px 20px rgba(255, 95, 31, 0.4);
-            transition: all 0.25s ease;
-        }
-        .btn-csl-play:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(255, 95, 31, 0.6);
-            background: linear-gradient(135deg, #ff7844 0%, #ff5f1f 100%);
-        }
-
-        /* Top Banner Box */
-        .csl-hero-box {
-            background: linear-gradient(135deg, rgba(255, 95, 31, 0.15) 0%, rgba(15, 23, 42, 0.95) 50%, rgba(59, 130, 246, 0.15) 100%);
-            border: 2px solid rgba(255, 95, 31, 0.45);
-            border-radius: 20px;
-            padding: 36px 28px;
-            margin: 40px 0;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-        }
-        .csl-hero-box h3 { font-size: 26px; font-weight: 900; color: #ffffff; margin: 0 0 12px; }
-        .csl-hero-box p { color: var(--text-2); font-size: 16px; max-width: 620px; margin: 0 auto 24px; }
-        .btn-csl-hero {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #ff5f1f 0%, #ff7844 100%);
-            color: #ffffff !important;
-            font-weight: 900;
-            font-size: 17px;
-            padding: 16px 42px;
-            border-radius: 14px;
-            text-decoration: none;
-            box-shadow: 0 10px 30px rgba(255, 95, 31, 0.5);
-            transition: all 0.3s ease;
-        }
-        .btn-csl-hero:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(255, 95, 31, 0.7); }
-
-        .custom-table-wrapper { overflow-x: auto; margin: 30px 0; border-radius: 12px; border: 1px solid var(--border); }
-        .custom-table { width: 100%; border-collapse: collapse; text-align: left; background: var(--bg-card); }
-        .custom-table th { background: var(--bg-surface); color: #fff; font-weight: 700; padding: 14px 18px; border-bottom: 1px solid var(--border); }
-        .custom-table td { padding: 14px 18px; color: var(--text-2); border-bottom: 1px solid var(--border); font-size: 15px; }
-        .custom-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
-
-        .related-links { margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--border); }
-        .related-links h3 { color: #fff; font-size: 20px; margin-bottom: 16px; }
-        .related-links a { display: block; color: var(--accent); margin-bottom: 12px; font-size: 16px; text-decoration: none; }
-        .related-links a:hover { text-decoration: underline; }
-    </style>
 </head>
 <body>
 
@@ -192,7 +67,7 @@
         <div class="container banner-content">
             <div class="banner-text">
                 <span class="banner-badge">New Games</span>
-                <strong>Warm up your aim & reflexes online:</strong> Play free arcade trainers now on <a href="https://clickspeedlab.com" target="_blank" rel="noopener" style="color:#4ade80; text-decoration:underline;">ClickSpeedLab.com</a>.
+                <strong>Warm up your aim & reflexes online:</strong> Play free arcade trainers now on <a href="https://clickspeedlab.com" target="_blank" rel="noopener" style="color: var(--accent); text-decoration:underline;">ClickSpeedLab.com</a>.
             </div>
             <a href="https://clickspeedlab.com" target="_blank" rel="noopener" class="btn btn-banner">Play on ClickSpeedLab</a>
         </div>
@@ -407,5 +282,6 @@
     </footer>
 
     <script src="../js/main.js"></script>
+    <script src="../js/readability.js"></script>
 </body>
 </html>
