@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <radialGradient id="bgOrb" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#131926"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bgOrb)"/>
+  <rect x="64" y="42" width="672" height="306" rx="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+  <line x1="400" y1="42" x2="400" y2="348" stroke="rgba(255,255,255,0.08)" stroke-width="2" stroke-dasharray="8,8"/>
+  <circle cx="400" cy="195" r="46" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <circle cx="210" cy="195" r="38" fill="#3b82f6" fill-opacity="0.2"/>
+  <circle cx="210" cy="195" r="24" fill="#3b82f6"/>
+  <circle cx="590" cy="195" r="38" fill="#ef4444" fill-opacity="0.2"/>
+  <circle cx="590" cy="195" r="24" fill="#ef4444"/>
+  <circle cx="330" cy="130" r="8" fill="#3b82f6"/>
+  <circle cx="470" cy="260" r="8" fill="#ef4444"/>
+  <circle cx="400" cy="195" r="10" fill="#10b981"/>
+  <text x="400" y="392" text-anchor="middle" fill="#a1a1aa" font-family="Inter, sans-serif" font-size="16" font-weight="700" letter-spacing="3">ORB CLASH &#8226; 2-PLAYER ARENA</text>
+</svg>

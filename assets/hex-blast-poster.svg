@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <radialGradient id="bgHex" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#14231e"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bgHex)"/>
+  <g stroke="rgba(255,255,255,0.08)" stroke-width="2">
+    <polygon points="400,60 448,88 448,144 400,172 352,144 352,88" fill="#10b981" fill-opacity="0.85"/>
+    <polygon points="504,60 552,88 552,144 504,172 456,144 456,88" fill="#3b82f6" fill-opacity="0.8"/>
+    <polygon points="296,60 344,88 344,144 296,172 248,144 248,88" fill="#6366f1" fill-opacity="0.8"/>
+    <polygon points="348,150 396,178 396,234 348,262 300,234 300,178" fill="#3b82f6" fill-opacity="0.85"/>
+    <polygon points="452,150 500,178 500,234 452,262 404,234 404,178" fill="#10b981" fill-opacity="0.9"/>
+    <polygon points="244,150 292,178 292,234 244,262 196,234 196,178" fill="#10b981" fill-opacity="0.45"/>
+    <polygon points="556,150 604,178 604,234 556,262 508,234 508,178" fill="#6366f1" fill-opacity="0.45"/>
+    <polygon points="400,240 448,268 448,324 400,352 352,324 352,268" fill="#6366f1" fill-opacity="0.85"/>
+  </g>
+  <text x="400" y="392" text-anchor="middle" fill="#a1a1aa" font-family="Inter, sans-serif" font-size="16" font-weight="700" letter-spacing="3">HEX BLAST &#8226; PUZZLE</text>
+</svg>
