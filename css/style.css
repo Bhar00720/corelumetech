@@ -1560,7 +1560,22 @@ html[data-theme='light'] .mermaid-wrap .nodeLabel div {
     margin-bottom: 14px;
 }
 
-.step-num, .step-card-num {
+.step-card {
+    margin-bottom: 16px;
+    box-shadow: var(--inset-highlight);
+}
+
+.step-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--text);
+}
+
+.step-card p:last-child {
+    margin-bottom: 0;
+}
+
+.step-num {
     width: 30px;
     height: 30px;
     border-radius: 8px;
@@ -1573,6 +1588,25 @@ html[data-theme='light'] .mermaid-wrap .nodeLabel div {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+}
+
+.step-card-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 30px;
+    height: 26px;
+    padding: 0 10px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 .step-badge, .game-tag, .deal-badge, .tool-badge, .csl-badge, .cps-badge,
