@@ -9,11 +9,17 @@ Allow: /assets/
 Allow: /llms.txt
 Allow: /feed.xml
 Disallow: /data/
-Disallow: /focusflow/
+Disallow: /focusflow/join
 Disallow: /submit-indexnow.sh
 Disallow: /submit-indexnow.ps1
 
 # Explicit AI Search Engine Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
