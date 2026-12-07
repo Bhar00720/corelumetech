@@ -3,9 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FocusFlow — Gamified Deep Work & Pomodoro Forest</title>
-  <meta name="description" content="Turn your focus into a thriving forest. Beat procrastination, track habits, and unlock mythical trees.">
+  <title>FocusFlow — Sensory ADHD Pomodoro Timer & 3D Focus Garden</title>
+  <meta name="description" content="FocusFlow is a sensory ADHD Pomodoro timer and 3D botanical focus garden for Android. Beat time blindness with a curved rotary task dial, ambient soundscapes, and habit streaks.">
+  <link rel="canonical" href="https://www.corelumetech.in/focusflow/">
   <link rel="icon" href="../assets/logo.png" type="image/png">
+
+  <!-- JSON-LD: MobileApplication & FAQPage for AI Search & Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "FocusFlow",
+        "alternateName": "FocusFlow — Sensory ADHD Pomodoro Timer",
+        "operatingSystem": "Android",
+        "applicationCategory": "ProductivityApplication",
+        "description": "FocusFlow is a sensory ADHD Pomodoro timer and 3D botanical focus garden app designed to help neurodivergent users, students, and deep-work professionals overcome time blindness and procrastination.",
+        "url": "https://www.corelumetech.in/focusflow/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.focusflow.corelumetech",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.focusflow.corelumetech",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Corelume Tech",
+          "url": "https://www.corelumetech.in/"
+        },
+        "featureList": [
+          "360-degree interactive 3D botanical focus garden island",
+          "Curved rotary task dial for ADHD time blindness",
+          "Aesthetic Pomodoro desk clock with customizable intervals",
+          "Ambient soundscapes including brown noise, pink noise, and rain",
+          "4-phase guided box breathing and Zen Mode",
+          "Daily habit streaks, streak shields, and mood/flow insights",
+          "Multi-format session export to Excel, CSV, and documents"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best gamified Pomodoro timer for ADHD and time blindness?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FocusFlow is a sensory ADHD Pomodoro timer for Android that replaces abstract countdown digits with a 3D growing botanical garden and a curved rotary task dial, making elapsed time visually tangible."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does FocusFlow's 3D focus garden work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each focus session grows a living 3D tree—such as Oak, Pine, Desert Saguaro, Sunflower, or Sakura—on your 360-degree interactive floating island. Leaving the app early withers the sapling, creating gentle accountability."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does FocusFlow include ambient soundscapes and breathing exercises?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. FocusFlow includes built-in brown noise, pink noise, rain soundscapes, a loud alarm that works even in silent mode, and a distraction-free Zen Mode with 4-phase guided box breathing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I download FocusFlow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FocusFlow is available to download free on Android via the Google Play Store (package ID: com.focusflow.corelumetech)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   
   <!-- OpenGraph / Social Sharing Tags -->
   <meta property="og:type" content="website">
@@ -261,6 +338,67 @@
     footer a:hover {
       color: #ffffff;
     }
+
+    .info-section {
+      max-width: 720px;
+      width: 100%;
+      margin-top: 32px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 24px;
+      padding: 28px 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .info-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .feature-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .feature-item h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .feature-item p, .faq-item p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .faq-item h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
@@ -306,6 +444,38 @@
       <span>🛡️ Streak Shields</span>
     </div>
   </div>
+
+  <section class="info-section" aria-label="About FocusFlow">
+    <h2>Built for ADHD, Time Blindness &amp; Deep Work</h2>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <h3>3D Botanical Focus Garden</h3>
+        <p>Grow Oak, Pine, Desert Saguaro, Sunflower, and Sakura trees on a 360-degree interactive island. Leaving early withers your sapling.</p>
+      </div>
+      <div class="feature-item">
+        <h3>Curved Rotary Task Dial</h3>
+        <p>Pin micro-tasks directly onto your circular countdown ring so you stay anchored to one task without overwhelm.</p>
+      </div>
+      <div class="feature-item">
+        <h3>Sensory Soundscapes &amp; Zen</h3>
+        <p>Pair study blocks with brown noise, pink noise, rain, 4-phase box breathing, and loud silent-mode alarms.</p>
+      </div>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>What is the best gamified Pomodoro timer for ADHD and time blindness?</h3>
+      <p>FocusFlow is a sensory ADHD Pomodoro timer for Android that replaces abstract countdown digits with a living 3D focus garden and a curved rotary task dial, making elapsed time visually tangible.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does FocusFlow differ from a standard timer?</h3>
+      <p>Alongside Pomodoro sessions, FocusFlow combines a 360-degree 3D forest island, habit streaks with streak shields, mood and flow insights, guided box breathing, and Excel/CSV session exports.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Where can I download FocusFlow?</h3>
+      <p>FocusFlow is available free on Android via the <a href="https://play.google.com/store/apps/details?id=com.focusflow.corelumetech" style="color: var(--primary); text-decoration: none;">Google Play Store</a>.</p>
+    </div>
+  </section>
 
   <footer>
     <a href="about.html">About</a>•
