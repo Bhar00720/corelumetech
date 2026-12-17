@@ -561,13 +561,18 @@ html[data-theme='light'] .bento-tag {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 12px 18px;
     margin-top: auto;
     padding-top: 16px;
     border-top: 1px solid var(--border);
     font-size: 13px;
     font-weight: 600;
     color: var(--text);
+}
+
+.bento-meta-row .btn {
+    white-space: nowrap;
 }
 
 /* ── INTERACTIVE FEATURE EXPLORER ─────────────────────── */
@@ -805,8 +810,8 @@ html[data-theme='light'] .bento-tag {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.6fr repeat(4, minmax(120px, 1fr));
-    gap: 36px;
+    grid-template-columns: 1.5fr repeat(5, minmax(115px, 1fr));
+    gap: 32px;
     margin-bottom: 48px;
 }
 
