@@ -665,13 +665,24 @@ window.addEventListener('scroll', () => {
                             <img src="${prefix}assets/logo.png" alt="Corelume Tech" class="nav-logo-img">
                             <span class="nav-title">Corelume Tech</span>
                         </a>
-                        <p>Independent software studio crafting instant HTML5 games, Android focus apps, and privacy-first Chrome extensions.</p>
+                        <p>Independent software studio crafting instant HTML5 games, Android focus apps, privacy-first Chrome extensions, and free web utilities.</p>
                     </div>
                     <div class="footer-links">
                         <h3>Products</h3>
                         <a href="https://play.google.com/store/apps/details?id=com.focusflow.corelumetech" target="_blank" rel="noopener">FocusFlow (Android)</a>
+                        <a href="https://focusflow-guides.vercel.app/" target="_blank" rel="noopener">FocusFlow Guides</a>
                         <a href="https://chromewebstore.google.com/detail/jobpulse-ghost-job-detect/ilhggbbploadlmibdpjiigjbmichfhnf" target="_blank" rel="noopener">JobPulse (Chrome)</a>
                         <a href="https://chromewebstore.google.com/detail/tabvault-workspace-memory/kfhngacahibccdjofgmaaepnekhnlcdl" target="_blank" rel="noopener">TabVault (Chrome)</a>
+                        <a href="https://chromewebstore.google.com/detail/scribesnap-on-device-sop/bnlohghdicogkiklihkdnoeaojpehbgh" target="_blank" rel="noopener">ScribeSnap (Chrome)</a>
+                    </div>
+                    <div class="footer-links">
+                        <h3>Web Tools</h3>
+                        <a href="https://color-generator.corelumetech.in/" target="_blank" rel="noopener">Color Generator</a>
+                        <a href="https://calculator.corelumetech.in/" target="_blank" rel="noopener">Calculator Suite</a>
+                        <a href="https://dev-tools.corelumetech.in/" target="_blank" rel="noopener">Dev Tools</a>
+                        <a href="https://password-generator.corelumetech.in/" target="_blank" rel="noopener">Password Generator</a>
+                        <a href="https://qr-generator.corelumetech.in/" target="_blank" rel="noopener">QR Generator</a>
+                        <a href="https://text-tools.corelumetech.in/" target="_blank" rel="noopener">Text Tools</a>
                         <a href="${prefix}crypto-dca-calculator.html">Crypto DCA Tool</a>
                     </div>
                     <div class="footer-links">
