@@ -1178,8 +1178,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const staticItems = [
             { title: 'FocusFlow — Pomodoro & Deep Work Timer', type: 'App', url: prefix + 'focusflow/index.html', keywords: 'android app timer focusflow play store' },
+            { title: 'FocusFlow Interactive Guides & Screenshots', type: 'Guide Site', url: 'https://focusflow-guides.vercel.app/', keywords: 'focusflow screenshots guides documentation features' },
+            { title: 'ScribeSnap — On-Device SOP Maker (Chrome)', type: 'Extension', url: 'https://chromewebstore.google.com/detail/scribesnap-on-device-sop/bnlohghdicogkiklihkdnoeaojpehbgh', keywords: 'chrome extension sop screen capture blur pii markdown pdf offline' },
             { title: 'JobPulse — Smart Career & Job Tracker', type: 'Extension', url: prefix + 'index.html#apps', keywords: 'chrome extension job tracker' },
             { title: 'TabVault — Privacy-First Tab Organizer', type: 'Extension', url: prefix + 'index.html#apps', keywords: 'chrome extension tabs workspace' },
+            { title: 'Color Generator — Palettes & WCAG Contrast', type: 'Web Tool', url: 'https://color-generator.corelumetech.in/', keywords: 'color palette generator hex tailwind contrast' },
+            { title: 'Calculator Suite — Scientific & Everyday Math', type: 'Web Tool', url: 'https://calculator.corelumetech.in/', keywords: 'calculator scientific math percentage' },
+            { title: 'Dev Tools — JSON, Base64, Regex & JWT', type: 'Web Tool', url: 'https://dev-tools.corelumetech.in/', keywords: 'developer tools json formatter base64 regex jwt' },
+            { title: 'Password Generator — Local Entropy & Passphrases', type: 'Web Tool', url: 'https://password-generator.corelumetech.in/', keywords: 'password generator security passphrase' },
+            { title: 'QR Generator — Instant SVG & PNG QR Codes', type: 'Web Tool', url: 'https://qr-generator.corelumetech.in/', keywords: 'qr code generator svg png wifi vcard' },
+            { title: 'Text Tools — Case, Word Count & Diff Checker', type: 'Web Tool', url: 'https://text-tools.corelumetech.in/', keywords: 'text tools case converter word counter diff' },
             { title: 'War Tanks — 3D Tactical Arena', type: 'Game', url: prefix + 'play-war-tanks.html', keywords: 'html5 game tank shooter' },
             { title: 'Hex Blast — Neon Hexagonal Puzzle', type: 'Game', url: prefix + 'play-hex-blast.html', keywords: 'html5 game puzzle neon' },
             { title: 'Sky Dodge — Endless Aerial Reflex', type: 'Game', url: prefix + 'play-sky-dodge.html', keywords: 'html5 game arcade reflex' },
